@@ -8,5 +8,8 @@
         <item name="colorSecondaryVariant">@color/yellow_700</item>
         <item name="colorOnSecondary">@color/black</item>
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- expose custom colors for drawables (đã chỉnh) -->
+        <item name="colorSurfaceVariant">#E3F2FD</item>
+        <item name="colorOutline">#E0E0E0</item>
     </style>
 </resources>
