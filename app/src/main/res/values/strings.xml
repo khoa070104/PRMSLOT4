@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">prmslot4</string>
+    <string name="title_note_board">My Note Board</string>
+    <string name="hint_enter_note">Enter your note</string>
+    <string name="btn_add">+ Add</string>
+    <string name="msg_note_deleted">Note deleted</string>
+    <string name="action_undo">Undo</string>
 </resources>
