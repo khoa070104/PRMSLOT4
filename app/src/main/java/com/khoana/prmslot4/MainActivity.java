@@ -30,6 +30,13 @@ public class MainActivity extends AppCompatActivity {
     private ImageView trashImageView;
     private FrameLayout trashOverlay;
     private View selectedView;
+    private int normalNoteBgRes() {
+        return isDarkMode() ? R.drawable.note_bg_dark : R.drawable.note_bg_light;
+    }
+
+    private int selectedNoteBgRes() {
+        return isDarkMode() ? R.drawable.note_bg_selected_dark : R.drawable.note_bg_selected_light;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,8 +64,9 @@ public class MainActivity extends AppCompatActivity {
             inputEditText.getText().clear();
         });
 
-        // Drag target: Trash bin
+        // Drag target: Trash bin and overlay
         trashImageView.setOnDragListener(this::onTrashDrag);
+        trashOverlay.setOnDragListener(this::onTrashDrag);
     }
 
     private TextView createNoteTextView(String text) {
@@ -72,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
         );
         lp.setMargins(margin, margin, margin, margin);
         tv.setLayoutParams(lp);
-        tv.setBackgroundResource(isDarkMode() ? R.drawable.note_bg_dark : R.drawable.note_bg_light);
+        tv.setBackgroundResource(normalNoteBgRes());
 
         tv.setOnLongClickListener(v -> {
             toggleSelected(v);
@@ -93,9 +101,11 @@ public class MainActivity extends AppCompatActivity {
     private void toggleSelected(@NonNull View v) {
         if (selectedView != null) {
             selectedView.setAlpha(1f);
+            selectedView.setBackgroundResource(normalNoteBgRes());
         }
         selectedView = v;
-        v.setAlpha(0.8f);
+        v.setAlpha(0.95f);
+        v.setBackgroundResource(selectedNoteBgRes());
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -113,11 +123,13 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             case DragEvent.ACTION_DRAG_ENTERED:
                 trashOverlay.setVisibility(View.VISIBLE);
+                trashOverlay.setBackgroundResource(R.drawable.trash_highlight_red);
                 trashOverlay.setAlpha(1f);
                 return true;
             case DragEvent.ACTION_DRAG_LOCATION:
                 return true;
             case DragEvent.ACTION_DRAG_EXITED:
+                trashOverlay.setBackgroundResource(R.drawable.trash_highlight);
                 trashOverlay.setAlpha(0.6f);
                 return true;
             case DragEvent.ACTION_DROP:
@@ -126,10 +138,21 @@ public class MainActivity extends AppCompatActivity {
                     CharSequence text = (draggedView instanceof TextView) ? ((TextView) draggedView).getText() : "";
                     notesContainer.removeView(draggedView);
                     showUndoSnackbar(text, index);
+                    if (selectedView == draggedView) {
+                        selectedView = null;
+                    }
                 }
                 return true;
             case DragEvent.ACTION_DRAG_ENDED:
                 trashOverlay.setVisibility(View.GONE);
+                trashOverlay.setBackgroundResource(R.drawable.trash_highlight);
+                if (draggedView != null && draggedView.getParent() == notesContainer) {
+                    draggedView.setAlpha(1f);
+                    draggedView.setBackgroundResource(normalNoteBgRes());
+                    if (selectedView == draggedView) {
+                        selectedView = null;
+                    }
+                }
                 return true;
             default:
                 return false;
