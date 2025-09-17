@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Prmslot4">
 
-        <activity android:name=".MainActivity"
+        <activity android:name="com.khoana.prmslot4.presentation.activity.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

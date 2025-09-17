@@ -46,23 +46,16 @@
             style="@style/Widget.MaterialComponents.Button" />
     </LinearLayout>
 
-    <ScrollView
-        android:id="@+id/notesScroll"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerNotes"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintTop_toBottomOf="@id/input_container"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:fillViewport="true">
-
-        <LinearLayout
-            android:id="@+id/notesLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="12dp" />
-    </ScrollView>
+        android:padding="12dp"
+        android:clipToPadding="false" />
 
     <!-- đã hợp nhất icon + drop area -->
     <FrameLayout
